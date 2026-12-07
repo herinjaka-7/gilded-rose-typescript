@@ -13,6 +13,7 @@ export class Item {
 const AGED_BRIE = 'Aged Brie';
 const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
 const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+const CONJURED = 'Conjured';
 
 export class GildedRose {
   items: Array<Item>;
@@ -30,6 +31,8 @@ export class GildedRose {
         this.updateAgedBrie(item);
       } else if (item.name === BACKSTAGE_PASSES) {
         this.updateBackstagePasses(item);
+      } else if (item.name.indexOf(CONJURED) === 0) {
+        this.updateConjuredItem(item);
       } else {
         this.updateNormalItem(item);
       }
@@ -65,6 +68,16 @@ export class GildedRose {
     item.sellIn = item.sellIn - 1;
     if (item.sellIn < 0) {
       item.quality = 0;
+    }
+  }
+
+  private updateConjuredItem(item: Item) {
+    this.decreaseQuality(item);
+    this.decreaseQuality(item);
+    item.sellIn = item.sellIn - 1;
+    if (item.sellIn < 0) {
+      this.decreaseQuality(item);
+      this.decreaseQuality(item);
     }
   }
 
